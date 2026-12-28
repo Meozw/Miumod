@@ -3,940 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>modlab — Giới thiệu Mod Ứng Dụng</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>modlab — Mod Ứng Dụng</title>
   <style>
     :root {
       --accent: #f497a9;
-      --accent-rgb: 244, 151, 169;
-      --bg-base: #120609;
-      --surface: rgba(24, 10, 14, 0.72);
-      --text: #f8eff1;
-      --muted: #b89ea4;
-      --mono: 'JetBrains Mono', monospace;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --rgb: 244, 151, 169;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: var(--sans);
-      background-color: var(--bg-base);
-      color: var(--text);
-      line-height: 1.55;
-      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b0608;
+      color: #f8eff1;
       min-height: 100vh;
-    }
-
-    .bg-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background:
-        radial-gradient(circle at 80% 15%, rgba(var(--accent-rgb), 0.18), transparent 45%),
-        radial-gradient(circle at 15% 55%, rgba(var(--accent-rgb), 0.12), transparent 50%),
-        radial-gradient(circle at 85% 85%, rgba(var(--accent-rgb), 0.15), transparent 45%),
-        linear-gradient(180deg, #16070a 0%, #0d0406 50%, #16070a 100%);
-      transition: background 0.4s ease;
-    }
-
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.25;
-      background-image:
-        linear-gradient(rgba(var(--accent-rgb), 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--accent-rgb), 0.08) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
-      pointer-events: none;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(18, 6, 9, 0.72);
-      border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
-    }
-
-    .nav-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      transition: color 0.3s ease;
-    }
-
-    .lang-pill {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(var(--accent-rgb), 0.22);
-      border-radius: 999px;
-      padding: 3px;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-    }
-
-    .lang-pill button {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: inherit;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .lang-pill button.active {
-      background: rgba(var(--accent-rgb), 0.2);
-      color: var(--text);
-    }
-
-    main {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 0 20px 90px;
-    }
-
-    section { padding: 64px 0 24px; }
-
-    .sc-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .sc-label::before {
-      content: "";
-      width: 24px;
-      height: 1px;
-      background: rgba(var(--accent-rgb), 0.5);
-    }
-
-    .sc-label.center { justify-content: center; }
-
-    h2 {
-      font-size: clamp(1.85rem, 7vw, 2.35rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 24px;
-    }
-
-    /* SC.01 HERO */
-    .hero {
-      min-height: 82vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      padding: 24px;
       text-align: center;
-      padding-top: 40px;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .hero-title {
-      font-size: clamp(3.8rem, 18vw, 5.5rem);
+    /* Nền phát sáng đổi màu mượt */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(var(--rgb), 0.25), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(var(--rgb), 0.14), transparent 50%);
+      transition: background 1.2s ease;
+    }
+
+    main {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(var(--rgb), 0.35);
+      background: rgba(var(--rgb), 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      transition: color 1.2s ease, border-color 1.2s ease, background 1.2s ease;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 15vw, 4.2rem);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1;
       color: var(--accent);
-      margin-bottom: 18px;
-      text-shadow: 0 10px 40px rgba(var(--accent-rgb), 0.25);
-      transition: color 0.3s ease;
-    }
-
-    .hero-sub {
-      font-size: 1.08rem;
-      font-weight: 500;
-      color: var(--text);
       margin-bottom: 14px;
-      max-width: 310px;
+      text-shadow: 0 8px 32px rgba(var(--rgb), 0.3);
+      transition: color 1.2s ease, text-shadow 1.2s ease;
     }
 
-    .hero-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
+    .desc {
+      color: #b8a6aa;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 28px;
     }
 
-    .hero-ver {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: rgba(var(--accent-rgb), 0.9);
-      margin-bottom: 64px;
-    }
-
-    .scroll-hint {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      opacity: 0.75;
-      animation: pulse 2.2s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.4; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(4px); }
-    }
-
-    /* SC.02 DEMO */
-    .media-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(var(--accent-rgb), 0.28);
-      background: #090611;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      margin-bottom: 14px;
-    }
-
-    #particleCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .media-overlay-text {
-      position: absolute;
-      bottom: 12px;
-      left: 14px;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: rgba(255, 255, 255, 0.7);
-      background: rgba(0, 0, 0, 0.45);
-      padding: 4px 9px;
-      border-radius: 6px;
-      backdrop-filter: blur(4px);
-    }
-
-    .pill-actions {
-      display: flex;
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
 
-    .pill-btn {
-      background: rgba(var(--accent-rgb), 0.08);
-      border: 1px solid rgba(var(--accent-rgb), 0.32);
-      color: var(--text);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill-btn:hover, .pill-btn:active {
-      background: rgba(var(--accent-rgb), 0.22);
-    }
-
-    .caption {
-      font-size: 0.78rem;
-      color: var(--muted);
-      opacity: 0.85;
-    }
-
-    /* SC.03 HIGHLIGHTS */
-    .stat-row {
-      display: flex;
-      gap: 36px;
-      margin: 26px 0 22px;
-    }
-
-    .stat-num {
-      font-size: 2.8rem;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--accent);
-      letter-spacing: -0.03em;
-      transition: color 0.3s ease;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .feature-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-    }
-
-    .f-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
-    .f-swatch {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    /* SC.04 SHOWCASE */
-    .showcase-list {
-      display: flex;
-      flex-direction: column;
-      gap: 34px;
-      margin-top: 24px;
-    }
-
-    .app-item-preview {
-      width: 100%;
-      aspect-ratio: 16 / 9;
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(var(--rgb), 0.2);
       border-radius: 14px;
-      border: 1px solid rgba(var(--accent-rgb), 0.25);
-      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.16), rgba(18, 6, 9, 0.92));
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 12px;
+      padding: 16px 12px;
+      transition: border-color 1.2s ease;
     }
 
-    .app-item-preview::after {
-      content: "";
-      position: absolute;
-      width: 160px;
-      height: 160px;
-      right: -30px;
-      bottom: -40px;
-      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.35), transparent 70%);
-      pointer-events: none;
-    }
-
-    .mock-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .mock-badge {
-      background: rgba(var(--accent-rgb), 0.18);
+    .card h3 {
+      font-size: 0.92rem;
       color: var(--accent);
-      padding: 3px 9px;
-      border-radius: 6px;
-      border: 1px solid rgba(var(--accent-rgb), 0.3);
-    }
-
-    .mock-center {
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-    }
-
-    .mock-bottom {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-      z-index: 1;
-    }
-
-    .item-index {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-      letter-spacing: 0.12em;
       margin-bottom: 4px;
+      transition: color 1.2s ease;
     }
 
-    .item-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .card p {
+      font-size: 0.78rem;
+      color: #9e8c90;
     }
 
-    .item-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* SC.05 CUSTOMIZATION */
-    .stack-cards {
+    .links {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .glass-card {
-      background: var(--surface);
-      border: 1px solid rgba(var(--accent-rgb), 0.18);
-      border-radius: 18px;
-      padding: 24px 20px;
-      backdrop-filter: blur(10px);
-    }
-
-    .glass-card h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .glass-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .big-accent-num {
-      font-size: 3rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 8px;
-      transition: color 0.3s ease;
-    }
-
-    .color-dots {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 16px;
+      justify-content: center;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 24px;
     }
 
-    .dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .dot:hover { transform: scale(1.12); }
-
-    .dot.active {
-      box-shadow: 0 0 0 3px var(--bg-base), 0 0 0 5px #ffffff;
-    }
-
-    /* SC.06 CATEGORIES */
-    .cat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      margin-top: 22px;
-    }
-
-    .cat-card {
-      background: var(--surface);
-      border: 1px solid rgba(var(--accent-rgb), 0.18);
-      border-radius: 20px;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-    }
-
-    .cat-banner {
-      height: 130px;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 14px 18px;
-      background:
-        repeating-linear-gradient(
-          45deg,
-          rgba(var(--accent-rgb), 0.14) 0px,
-          rgba(var(--accent-rgb), 0.14) 12px,
-          transparent 12px,
-          transparent 24px
-        ),
-        radial-gradient(circle at 65% 30%, rgba(var(--accent-rgb), 0.42), #19060b 75%);
-    }
-
-    .cat-banner.alt-2 {
-      background:
-        radial-gradient(circle at 30% 20%, rgba(var(--accent-rgb), 0.45), #18070c 72%),
-        linear-gradient(120deg, #2d0b14, #120508);
-    }
-
-    .cat-banner.alt-3 {
-      background:
-        repeating-linear-gradient(
-          -35deg,
-          rgba(var(--accent-rgb), 0.12) 0px,
-          rgba(var(--accent-rgb), 0.12) 2px,
-          transparent 2px,
-          transparent 16px
-        ),
-        radial-gradient(circle at 75% 40%, rgba(var(--accent-rgb), 0.35), #130509 75%);
-    }
-
-    .cat-tag {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text);
-      background: rgba(18, 6, 9, 0.72);
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(var(--accent-rgb), 0.25);
-    }
-
-    .cat-body { padding: 20px; }
-
-    .cat-page {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .cat-body h3 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .cat-body p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .app-tag {
-      font-size: 0.8rem;
-      padding: 6px 12px;
+    .links a {
+      text-decoration: none;
+      color: #f8eff1;
+      font-size: 0.82rem;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(var(--accent-rgb), 0.2);
-      color: var(--text);
+      border: 1px solid rgba(var(--rgb), 0.35);
+      background: rgba(var(--rgb), 0.1);
+      transition: border-color 1.2s ease, background 1.2s ease;
     }
 
     footer {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 28px 20px 50px;
-      text-align: center;
-      border-top: 1px solid rgba(var(--accent-rgb), 0.12);
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 12px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--accent);
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: #7d6c70;
     }
   </style>
 </head>
 <body>
-
-  <div class="bg-canvas"></div>
-  <div class="bg-grid"></div>
-
-  <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand">modlab</a>
-      <div class="lang-pill">
-        <button class="active" onclick="setLang('vi', this)">VI</button>
-        <button onclick="setLang('en', this)">EN</button>
-      </div>
-    </div>
-  </header>
+  <div class="bg-glow"></div>
 
   <main>
-    <!-- SC.01 / HERO -->
-    <section class="hero">
-      <div class="sc-label center">SC.01 / HERO</div>
-      <h1 class="hero-title">modlab</h1>
-      <p class="hero-sub" data-vi="Tùy biến ứng dụng theo cách của riêng bạn." data-en="Customize your apps, down to the last detail.">
-        Tùy biến ứng dụng theo cách của riêng bạn.
-      </p>
-      <div class="hero-meta">Mod Ứng Dụng Android · Giao Diện &amp; Việt Hóa</div>
-      <div class="hero-ver">v2.4.0 · build 2026</div>
-      <div class="scroll-hint">Scroll slowly</div>
-    </section>
+    <span class="tag">MOD ỨNG DỤNG · ANDROID</span>
+    <h1>modlab</h1>
+    <p class="desc">Giới thiệu các bản tùy biến giao diện, Việt hóa ngôn ngữ và tối ưu ứng dụng Android.</p>
 
-    <!-- SC.02 / SHOWCASE -->
-    <section id="showcase">
-      <div class="sc-label">SC.02 / TỔNG QUAN</div>
-      <h2>Xem qua trước khi khám phá.</h2>
-      <p class="lead">Tối ưu trải nghiệm sử dụng, tinh chỉnh giao diện gọn gàng và loại bỏ các thành phần thừa.</p>
-
-      <div class="media-frame">
-        <canvas id="particleCanvas"></canvas>
-        <div class="media-overlay-text">APP MODDING · UI &amp; LOCALIZATION</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Việt hóa</h3>
+        <p>Dịch sát nghĩa, đồng bộ toàn app</p>
       </div>
-
-      <div class="pill-actions">
-        <button class="pill-btn" id="toggleAnimBtn" onclick="toggleParticles()">Tạm dừng</button>
-        <a href="#highlights" class="pill-btn">Xem chi tiết</a>
+      <div class="card">
+        <h3>Giao diện</h3>
+        <p>Tối giản, loại bỏ thành phần thừa</p>
       </div>
-      <p class="caption">Trang giới thiệu dự án cá nhân — Không lưu trữ hay phân phối tệp cài đặt</p>
-    </section>
-
-    <!-- SC.03 / FEATURES -->
-    <section id="highlights">
-      <div class="sc-label">SC.03 / TÍNH NĂNG</div>
-      <h2>Tinh chỉnh sâu từng chi tiết.</h2>
-      <p class="lead">
-        Tập trung vào việc làm lại giao diện, Việt hóa ngôn ngữ tự nhiên và tối ưu tốc độ phản hồi trên các dòng máy Android.
-      </p>
-
-      <div class="stat-row">
-        <div>
-          <div class="stat-num">12</div>
-          <div class="stat-label">gói giao diện</div>
-        </div>
-        <div>
-          <div class="stat-num">9</div>
-          <div class="stat-label">bản Việt hóa</div>
-        </div>
+      <div class="card">
+        <h3>Chủ đề</h3>
+        <p>Đồng bộ màu sắc &amp; biểu tượng</p>
       </div>
-
-      <div class="feature-chips">
-        <div class="f-chip">
-          <span class="f-swatch" style="background: linear-gradient(135deg, #6366f1, #ec4899);"></span>
-          Việt hóa chuẩn
-        </div>
-        <div class="f-chip">
-          <span class="f-swatch" style="background: linear-gradient(135deg, #22c55e, #38bdf8);"></span>
-          Giao diện tối
-        </div>
-        <div class="f-chip">
-          <span class="f-swatch" style="background: linear-gradient(135deg, #f97316, #ef4444);"></span>
-          Bỏ quảng cáo
-        </div>
-        <div class="f-chip">
-          <span class="f-swatch" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);"></span>
-          Chạy nền mượt
-        </div>
-        <div class="f-chip">
-          <span class="f-swatch" style="background: linear-gradient(135deg, #94a3b8, #f8fafc);"></span>
-          Tối ưu RAM
-        </div>
+      <div class="card">
+        <h3>Tối ưu</h3>
+        <p>Gọn nhẹ, mượt trên mọi máy</p>
       </div>
-    </section>
+    </div>
 
-    <!-- SC.04 / INTERFACES -->
-    <section id="interfaces">
-      <div class="sc-label">SC.04 / PHONG CÁCH</div>
-      <h2>Bốn hướng tùy biến chính.</h2>
-
-      <div class="showcase-list">
-        <article>
-          <div class="app-item-preview">
-            <div class="mock-top">
-              <span>STYLE · 01</span>
-              <span class="mock-badge">MINIMAL UI</span>
-            </div>
-            <div class="mock-center">Giao diện tối giản</div>
-            <div class="mock-bottom">Loại bỏ banner, nút thừa và tối ưu bố cục</div>
-          </div>
-          <div class="item-index">01 / 04</div>
-          <h3 class="item-title">Minimal UI</h3>
-          <p class="item-desc">Làm gọn màn hình chính, tập trung hoàn toàn vào nội dung người dùng cần.</p>
-        </article>
-
-        <article>
-          <div class="app-item-preview">
-            <div class="mock-top">
-              <span>STYLE · 02</span>
-              <span class="mock-badge">VIETNAMESE</span>
-            </div>
-            <div class="mock-center">Việt hóa toàn diện</div>
-            <div class="mock-bottom">Dịch sát nghĩa, đồng bộ từ menu đến thông báo</div>
-          </div>
-          <div class="item-index">02 / 04</div>
-          <h3 class="item-title">Localization</h3>
-          <p class="item-desc">Chuyển ngữ mượt mà cho các ứng dụng chỉ hỗ trợ tiếng Anh hoặc tiếng Trung.</p>
-        </article>
-
-        <article>
-          <div class="app-item-preview">
-            <div class="mock-top">
-              <span>STYLE · 03</span>
-              <span class="mock-badge">THEME PACK</span>
-            </div>
-            <div class="mock-center">Bảng màu &amp; Icon</div>
-            <div class="mock-bottom">Đồng bộ màu nhấn, bo góc và biểu tượng hiện đại</div>
-          </div>
-          <div class="item-index">03 / 04</div>
-          <h3 class="item-title">Custom Theme</h3>
-          <p class="item-desc">Thay đổi tông màu nền, độ tương phản và hiệu ứng chuyển cảnh theo sở thích.</p>
-        </article>
-
-        <article>
-          <div class="app-item-preview">
-            <div class="mock-top">
-              <span>STYLE · 04</span>
-              <span class="mock-badge">PERFORMANCE</span>
-            </div>
-            <div class="mock-center">Tinh gọn hệ thống</div>
-            <div class="mock-bottom">Giảm tiến trình nền và tối ưu thời lượng pin</div>
-          </div>
-          <div class="item-index">04 / 04</div>
-          <h3 class="item-title">Lite Mode</h3>
-          <p class="item-desc">Giữ lại tính năng cốt lõi, giúp ứng dụng khởi động nhanh hơn trên máy cấu hình thấp.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SC.05 / CUSTOMIZATION -->
-    <section id="custom">
-      <div class="sc-label">SC.05 / CÁ NHÂN HÓA</div>
-      <h2>Không bản thiết lập nào giống nhau.</h2>
-
-      <div class="stack-cards">
-        <div class="glass-card">
-          <h3>Hiệu ứng kính mờ</h3>
-          <p>Áp dụng lớp nền mờ hiện đại cho thanh điều hướng và hộp thoại nổi.</p>
-        </div>
-
-        <div class="glass-card">
-          <div class="big-accent-num">15</div>
-          <p>hiệu ứng đóng mở cửa sổ và chuyển trang mượt mà</p>
-        </div>
-
-        <div class="glass-card">
-          <div class="big-accent-num">7</div>
-          <h3>màu chủ đạo</h3>
-          <p>Chọn một màu bên dưới và toàn bộ trang giới thiệu này sẽ đổi theo.</p>
-          <div class="color-dots" id="colorDots">
-            <button class="dot" style="background:#a855f7" onclick="setAccent('#c084fc','192,132,252',this)" aria-label="Tím"></button>
-            <button class="dot" style="background:#ec4899" onclick="setAccent('#f472b6','244,114,182',this)" aria-label="Hồng đậm"></button>
-            <button class="dot" style="background:#60a5fa" onclick="setAccent('#60a5fa','96,165,250',this)" aria-label="Xanh dương"></button>
-            <button class="dot" style="background:#2dd4bf" onclick="setAccent('#2dd4bf','45,212,191',this)" aria-label="Xanh ngọc"></button>
-            <button class="dot" style="background:#4ade80" onclick="setAccent('#4ade80','74,222,128',this)" aria-label="Xanh lá"></button>
-            <button class="dot" style="background:#facc15" onclick="setAccent('#facc15','250,204,21',this)" aria-label="Vàng"></button>
-            <button class="dot active" style="background:#f497a9" onclick="setAccent('#f497a9','244,151,169',this)" aria-label="Hồng san hô"></button>
-          </div>
-        </div>
-
-        <div class="glass-card">
-          <h3>Tương thích rộng</h3>
-          <p>Thiết kế chuẩn hóa để hiển thị sắc nét trên nhiều tỷ lệ màn hình điện thoại khác nhau.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SC.06 / CATEGORIES -->
-    <section id="categories">
-      <div class="sc-label">SC.06 / LĨNH VỰC</div>
-      <h2>Các nhóm ứng dụng đang thực hiện.</h2>
-
-      <div class="cat-list">
-        <article class="cat-card">
-          <div class="cat-banner">
-            <span class="cat-tag">ÂM THANH &amp; VIDEO</span>
-          </div>
-          <div class="cat-body">
-            <div class="cat-page">PAGE 01 / 04</div>
-            <h3>Giải trí</h3>
-            <p>Tối ưu trình phát nhạc, trình xem video và giao diện điều khiển trực quan.</p>
-            <div class="tag-cloud">
-              <span class="app-tag">Trình phát nhạc</span>
-              <span class="app-tag">Visualizer</span>
-              <span class="app-tag">Equalizer</span>
-              <span class="app-tag">Chạy nền</span>
-              <span class="app-tag">Dark UI</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="cat-card">
-          <div class="cat-banner alt-2">
-            <span class="cat-tag">CHỈNH SỬA</span>
-          </div>
-          <div class="cat-body">
-            <div class="cat-page">PAGE 02 / 04</div>
-            <h3>Ảnh &amp; Đồ họa</h3>
-            <p>Sắp xếp lại thanh công cụ, Việt hóa thông số màu sắc và bộ lọc ảnh.</p>
-            <div class="tag-cloud">
-              <span class="app-tag">Chỉnh ảnh</span>
-              <span class="app-tag">Dựng video</span>
-              <span class="app-tag">Bộ lọc màu</span>
-              <span class="app-tag">Xuất chất lượng cao</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="cat-card">
-          <div class="cat-banner alt-3">
-            <span class="cat-tag">CÔNG CỤ</span>
-          </div>
-          <div class="cat-body">
-            <div class="cat-page">PAGE 03 / 04</div>
-            <h3>Tiện ích hệ thống</h3>
-            <p>Tinh chỉnh trình duyệt, công cụ quản lý tệp và các tiện ích hỗ trợ thao tác nhanh.</p>
-            <div class="tag-cloud">
-              <span class="app-tag">Trình duyệt</span>
-              <span class="app-tag">Quản lý file</span>
-              <span class="app-tag">Tự động hóa</span>
-              <span class="app-tag">Tiện ích mở rộng</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="cat-card">
-          <div class="cat-banner">
-            <span class="cat-tag">GIAO DIỆN</span>
-          </div>
-          <div class="cat-body">
-            <div class="cat-page">PAGE 04 / 04</div>
-            <h3>Ngôn ngữ &amp; Theme</h3>
-            <p>Dự án chuyên sâu về dịch thuật tài nguyên và tùy biến giao diện người dùng.</p>
-            <div class="tag-cloud">
-              <span class="app-tag">Tiếng Việt</span>
-              <span class="app-tag">Font chữ</span>
-              <span class="app-tag">Icon Pack</span>
-              <span class="app-tag">Bố cục mới</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-links">
+    <div class="links">
       <a href="#">YouTube</a>
       <a href="#">Facebook</a>
       <a href="#">GitHub</a>
     </div>
-    <p>&copy; 2026 modlab. Showcase only.</p>
-  </footer>
+
+    <footer>&copy; 2026 modlab · Showcase only</footer>
+  </main>
 
   <script>
-    function setAccent(hex, rgb, btn) {
-      document.documentElement.style.setProperty('--accent', hex);
-      document.documentElement.style.setProperty('--accent-rgb', rgb);
-      document.querySelectorAll('#colorDots .dot').forEach(d => d.classList.remove('active'));
-      btn.classList.add('active');
-    }
+    const themes = [
+      ['#f497a9', '244, 151, 169'], // Hồng san hô
+      ['#c084fc', '192, 132, 252'], // Tím
+      ['#60a5fa', '96, 165, 250'],  // Xanh dương
+      ['#2dd4bf', '45, 212, 191'],  // Xanh ngọc
+      ['#4ade80', '74, 222, 128'],  // Xanh lá
+      ['#facc15', '250, 204, 21'],  // Vàng
+      ['#fb923c', '251, 146, 60']   // Cam
+    ];
 
-    function setLang(lang, btn) {
-      document.querySelectorAll('.lang-pill button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('[data-vi]').forEach(el => {
-        el.textContent = el.getAttribute('data-' + lang);
-      });
-    }
-
-    const canvas = document.getElementById('particleCanvas');
-    const ctx = canvas.getContext('2d');
-    let running = true;
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = canvas.offsetWidth * window.devicePixelRatio;
-      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-    }
-
-    function initParticles() {
-      particles = Array.from({ length: 65 }, () => ({
-        x: Math.random() * canvas.offsetWidth,
-        y: Math.random() * canvas.offsetHeight,
-        r: Math.random() * 2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        a: Math.random() * 0.8 + 0.2
-      }));
-    }
-
-    function drawParticles() {
-      if (running) {
-        const w = canvas.offsetWidth;
-        const h = canvas.offsetHeight;
-        ctx.clearRect(0, 0, w, h);
-
-        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.6);
-        grad.addColorStop(0, 'rgba(130, 80, 180, 0.28)');
-        grad.addColorStop(1, 'rgba(9, 6, 17, 1)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(244, 190, 220, ${p.a})`;
-          ctx.fill();
-        });
-      }
-      requestAnimationFrame(drawParticles);
-    }
-
-    function toggleParticles() {
-      running = !running;
-      document.getElementById('toggleAnimBtn').textContent = running ? 'Tạm dừng' : 'Tiếp tục';
-    }
-
-    window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
-    resizeCanvas();
-    initParticles();
-    drawParticles();
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % themes.length;
+      document.documentElement.style.setProperty('--accent', themes[i][0]);
+      document.documentElement.style.setProperty('--rgb', themes[i][1]);
+    }, 3000);
   </script>
 </body>
 </html>
