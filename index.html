@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>modlab — Mod Ứng Dụng</title>
+  <title>Miu Mods — Ứng Dụng Android Mod &amp; Việt Hóa</title>
   <style>
     :root {
       --accent: #f497a9;
       --rgb: 244, 151, 169;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -21,19 +21,18 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px;
+      padding: 24px 20px 135px; /* Chừa khoảng trống cho khung QR cố định bên dưới */
       text-align: center;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Nền phát sáng đổi màu mượt */
     .bg-glow {
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 50% 20%, rgba(var(--rgb), 0.25), transparent 55%),
+        radial-gradient(circle at 50% 18%, rgba(var(--rgb), 0.25), transparent 55%),
         radial-gradient(circle at 80% 80%, rgba(var(--rgb), 0.14), transparent 50%);
       transition: background 1.2s ease;
     }
@@ -54,52 +53,52 @@
       background: rgba(var(--rgb), 0.08);
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       transition: color 1.2s ease, border-color 1.2s ease, background 1.2s ease;
     }
 
     h1 {
-      font-size: clamp(3rem, 15vw, 4.2rem);
+      font-size: clamp(2.8rem, 13vw, 4rem);
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1;
+      line-height: 1.05;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       text-shadow: 0 8px 32px rgba(var(--rgb), 0.3);
       transition: color 1.2s ease, text-shadow 1.2s ease;
     }
 
     .desc {
-      color: #b8a6aa;
+      color: #cbb9bd;
       font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 28px;
+      line-height: 1.55;
+      margin-bottom: 24px;
     }
 
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(var(--rgb), 0.2);
       border-radius: 14px;
-      padding: 16px 12px;
+      padding: 14px 12px;
       transition: border-color 1.2s ease;
     }
 
     .card h3 {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--accent);
       margin-bottom: 4px;
       transition: color 1.2s ease;
     }
 
     .card p {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #9e8c90;
     }
 
@@ -108,24 +107,102 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
     }
 
     .links a {
       text-decoration: none;
       color: #f8eff1;
-      font-size: 0.82rem;
-      padding: 8px 16px;
+      font-size: 0.8rem;
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid rgba(var(--rgb), 0.35);
       background: rgba(var(--rgb), 0.1);
       transition: border-color 1.2s ease, background 1.2s ease;
     }
 
-    footer {
+    /* Khung QR cố định ở cuối màn hình */
+    .qr-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(18, 10, 14, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(var(--rgb), 0.38);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      z-index: 100;
+      transition: border-color 1.2s ease;
+    }
+
+    .qr-thumb {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #2b2d34;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .qr-info h4 {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 3px;
+      transition: color 1.2s ease;
+    }
+
+    .qr-info p {
+      font-size: 0.76rem;
+      color: #c9b8bc;
+      line-height: 1.4;
+    }
+
+    .qr-hint {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.68rem;
       font-family: monospace;
-      font-size: 0.72rem;
-      color: #7d6c70;
+      color: rgba(var(--rgb), 0.9);
+      transition: color 1.2s ease;
+    }
+
+    /* Hộp thoại phóng to mã QR khi bấm vào */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .qr-modal.show { display: flex; }
+
+    .qr-modal img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 16px;
+      border: 2px solid var(--accent);
+    }
+
+    .qr-modal span {
+      font-size: 0.82rem;
+      color: #d4c5c9;
     }
   </style>
 </head>
@@ -133,9 +210,9 @@
   <div class="bg-glow"></div>
 
   <main>
-    <span class="tag">MOD ỨNG DỤNG · ANDROID</span>
-    <h1>modlab</h1>
-    <p class="desc">Giới thiệu các bản tùy biến giao diện, Việt hóa ngôn ngữ và tối ưu ứng dụng Android.</p>
+    <span class="tag">ANDROID MOD &amp; VIỆT HÓA</span>
+    <h1>Miu Mods</h1>
+    <p class="desc">Miu Mods chuyên chia sẻ ứng dụng Android đã mod và Việt hóa, hoàn toàn miễn phí.</p>
 
     <div class="grid">
       <div class="card">
@@ -151,8 +228,8 @@
         <p>Đồng bộ màu sắc &amp; biểu tượng</p>
       </div>
       <div class="card">
-        <h3>Tối ưu</h3>
-        <p>Gọn nhẹ, mượt trên mọi máy</p>
+        <h3>Miễn phí</h3>
+        <p>Chia sẻ công khai cho cộng đồng</p>
       </div>
     </div>
 
@@ -161,19 +238,33 @@
       <a href="#">Facebook</a>
       <a href="#">GitHub</a>
     </div>
-
-    <footer>&copy; 2026 modlab · Showcase only</footer>
   </main>
+
+  <!-- Khung QR cố định cuối màn hình -->
+  <div class="qr-dock" onclick="openQR()">
+    <img src="qr.png" alt="Mã QR ủng hộ Miu Mods" class="qr-thumb" />
+    <div class="qr-info">
+      <h4>Ủng hộ Miu Mods</h4>
+      <p>Nếu thấy hữu ích, hãy mời mình một ly cà phê để có thêm động lực mod &amp; Việt hóa nhiều ứng dụng miễn phí hơn nhé!</p>
+      <span class="qr-hint">Chạm vào để phóng to mã QR</span>
+    </div>
+  </div>
+
+  <!-- Phóng to QR -->
+  <div class="qr-modal" id="qrModal" onclick="closeQR()">
+    <img src="qr.png" alt="Mã QR Vietcombank" />
+    <span>Chạm vào bất kỳ đâu để đóng</span>
+  </div>
 
   <script>
     const themes = [
-      ['#f497a9', '244, 151, 169'], // Hồng san hô
-      ['#c084fc', '192, 132, 252'], // Tím
-      ['#60a5fa', '96, 165, 250'],  // Xanh dương
-      ['#2dd4bf', '45, 212, 191'],  // Xanh ngọc
-      ['#4ade80', '74, 222, 128'],  // Xanh lá
-      ['#facc15', '250, 204, 21'],  // Vàng
-      ['#fb923c', '251, 146, 60']   // Cam
+      ['#f497a9', '244, 151, 169'],
+      ['#c084fc', '192, 132, 252'],
+      ['#60a5fa', '96, 165, 250'],
+      ['#2dd4bf', '45, 212, 191'],
+      ['#4ade80', '74, 222, 128'],
+      ['#facc15', '250, 204, 21'],
+      ['#fb923c', '251, 146, 60']
     ];
 
     let i = 0;
@@ -182,6 +273,14 @@
       document.documentElement.style.setProperty('--accent', themes[i][0]);
       document.documentElement.style.setProperty('--rgb', themes[i][1]);
     }, 3000);
+
+    function openQR() {
+      document.getElementById('qrModal').classList.add('show');
+    }
+
+    function closeQR() {
+      document.getElementById('qrModal').classList.remove('show');
+    }
   </script>
 </body>
 </html>
