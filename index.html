@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>modlab — Kho Mod Ứng Dụng Android</title>
+  <title>modlab — Giới thiệu Mod Ứng Dụng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,9 +12,7 @@
       --accent: #f497a9;
       --accent-rgb: 244, 151, 169;
       --bg-base: #120609;
-      --bg-deep: #1e090f;
       --surface: rgba(24, 10, 14, 0.72);
-      --border: rgba(244, 151, 169, 0.16);
       --text: #f8eff1;
       --muted: #b89ea4;
       --mono: 'JetBrains Mono', monospace;
@@ -28,9 +26,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--sans);
@@ -41,7 +37,6 @@
       min-height: 100vh;
     }
 
-    /* Nền khối 3D trừu tượng cố định phía sau */
     .bg-canvas {
       position: fixed;
       inset: 0;
@@ -67,12 +62,8 @@
       pointer-events: none;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* Header cố định trên cùng */
     header {
       position: sticky;
       top: 0;
@@ -127,18 +118,14 @@
       color: var(--text);
     }
 
-    /* Khung chính kiểu Mobile-first như ảnh mẫu */
     main {
       max-width: 560px;
       margin: 0 auto;
       padding: 0 20px 90px;
     }
 
-    section {
-      padding: 64px 0 24px;
-    }
+    section { padding: 64px 0 24px; }
 
-    /* Nhãn chỉ mục SC.01 / ... */
     .sc-label {
       display: flex;
       align-items: center;
@@ -158,9 +145,7 @@
       background: rgba(var(--accent-rgb), 0.5);
     }
 
-    .sc-label.center {
-      justify-content: center;
-    }
+    .sc-label.center { justify-content: center; }
 
     h2 {
       font-size: clamp(1.85rem, 7vw, 2.35rem);
@@ -203,7 +188,7 @@
       font-weight: 500;
       color: var(--text);
       margin-bottom: 14px;
-      max-width: 300px;
+      max-width: 310px;
     }
 
     .hero-meta {
@@ -233,7 +218,7 @@
       50% { opacity: 1; transform: translateY(4px); }
     }
 
-    /* SC.02 SHOWCASE / FILM */
+    /* SC.02 DEMO */
     .media-frame {
       position: relative;
       width: 100%;
@@ -294,7 +279,7 @@
       opacity: 0.85;
     }
 
-    /* SC.03 STATS & CHIPS */
+    /* SC.03 HIGHLIGHTS */
     .stat-row {
       display: flex;
       gap: 36px;
@@ -337,7 +322,7 @@
       flex-shrink: 0;
     }
 
-    /* SC.04 TOP 4 APPS */
+    /* SC.04 SHOWCASE */
     .showcase-list {
       display: flex;
       flex-direction: column;
@@ -395,21 +380,10 @@
     }
 
     .mock-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       color: var(--muted);
       z-index: 1;
-    }
-
-    .dl-mini {
-      background: var(--accent);
-      color: #140609;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.78rem;
     }
 
     .item-index {
@@ -431,7 +405,7 @@
       color: var(--muted);
     }
 
-    /* SC.05 CUSTOMIZATION CARDS */
+    /* SC.05 CUSTOMIZATION */
     .stack-cards {
       display: flex;
       flex-direction: column;
@@ -467,7 +441,6 @@
       transition: color 0.3s ease;
     }
 
-    /* 7 chấm màu chọn theme */
     .color-dots {
       display: flex;
       align-items: center;
@@ -485,9 +458,7 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .dot:hover {
-      transform: scale(1.12);
-    }
+    .dot:hover { transform: scale(1.12); }
 
     .dot.active {
       box-shadow: 0 0 0 3px var(--bg-base), 0 0 0 5px #ffffff;
@@ -556,9 +527,7 @@
       border: 1px solid rgba(var(--accent-rgb), 0.25);
     }
 
-    .cat-body {
-      padding: 20px;
-    }
+    .cat-body { padding: 20px; }
 
     .cat-page {
       font-family: var(--mono);
@@ -593,15 +562,8 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(var(--accent-rgb), 0.2);
       color: var(--text);
-      transition: all 0.2s ease;
     }
 
-    .app-tag:hover {
-      background: rgba(var(--accent-rgb), 0.2);
-      border-color: var(--accent);
-    }
-
-    /* Footer */
     footer {
       max-width: 560px;
       margin: 0 auto;
@@ -643,175 +605,159 @@
     <section class="hero">
       <div class="sc-label center">SC.01 / HERO</div>
       <h1 class="hero-title">modlab</h1>
-      <p class="hero-sub" data-vi="Mở khóa toàn bộ tính năng, không giới hạn." data-en="Unlock every premium feature, down to the last tap.">
-        Mở khóa toàn bộ tính năng, không giới hạn.
+      <p class="hero-sub" data-vi="Tùy biến ứng dụng theo cách của riêng bạn." data-en="Customize your apps, down to the last detail.">
+        Tùy biến ứng dụng theo cách của riêng bạn.
       </p>
-      <div class="hero-meta">Dành cho Android 10–15 · Không cần Root</div>
+      <div class="hero-meta">Mod Ứng Dụng Android · Giao Diện &amp; Việt Hóa</div>
       <div class="hero-ver">v2.4.0 · build 2026</div>
       <div class="scroll-hint">Scroll slowly</div>
     </section>
 
     <!-- SC.02 / SHOWCASE -->
     <section id="showcase">
-      <div class="sc-label">SC.02 / DEMO</div>
-      <h2>Xem nhanh trước khi tải.</h2>
-      <p class="lead">Tối ưu hiệu năng, loại bỏ hoàn toàn quảng cáo và cài đặt dễ dàng chỉ với 1 chạm.</p>
+      <div class="sc-label">SC.02 / TỔNG QUAN</div>
+      <h2>Xem qua trước khi khám phá.</h2>
+      <p class="lead">Tối ưu trải nghiệm sử dụng, tinh chỉnh giao diện gọn gàng và loại bỏ các thành phần thừa.</p>
 
       <div class="media-frame">
         <canvas id="particleCanvas"></canvas>
-        <div class="media-overlay-text">APK ENGINE · SAFE &amp; VERIFIED</div>
+        <div class="media-overlay-text">APP MODDING · UI &amp; LOCALIZATION</div>
       </div>
 
       <div class="pill-actions">
         <button class="pill-btn" id="toggleAnimBtn" onclick="toggleParticles()">Tạm dừng</button>
-        <a href="#top-apps" class="pill-btn">Xem kho ứng dụng</a>
+        <a href="#highlights" class="pill-btn">Xem chi tiết</a>
       </div>
-      <p class="caption">Kiểm duyệt an toàn: 100% file APK sạch — Quét bởi VirusTotal</p>
+      <p class="caption">Trang giới thiệu dự án cá nhân — Không lưu trữ hay phân phối tệp cài đặt</p>
     </section>
 
-    <!-- SC.03 / UNLOCKED -->
-    <section id="features">
-      <div class="sc-label">SC.03 / ĐẶC QUYỀN</div>
-      <h2>Mở khóa toàn bộ gói Pro.</h2>
+    <!-- SC.03 / FEATURES -->
+    <section id="highlights">
+      <div class="sc-label">SC.03 / TÍNH NĂNG</div>
+      <h2>Tinh chỉnh sâu từng chi tiết.</h2>
       <p class="lead">
-        Hoạt động ổn định trên ứng dụng nghe nhạc, chỉnh sửa video, đồ họa và tiện ích. Tương thích mượt mà với mọi dòng máy Android.
+        Tập trung vào việc làm lại giao diện, Việt hóa ngôn ngữ tự nhiên và tối ưu tốc độ phản hồi trên các dòng máy Android.
       </p>
 
       <div class="stat-row">
         <div>
-          <div class="stat-num">50+</div>
-          <div class="stat-label">ứng dụng mod</div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">gói giao diện</div>
         </div>
         <div>
-          <div class="stat-num">100%</div>
-          <div class="stat-label">miễn phí</div>
+          <div class="stat-num">9</div>
+          <div class="stat-label">bản Việt hóa</div>
         </div>
       </div>
 
       <div class="feature-chips">
         <div class="f-chip">
           <span class="f-swatch" style="background: linear-gradient(135deg, #6366f1, #ec4899);"></span>
-          Không quảng cáo
+          Việt hóa chuẩn
         </div>
         <div class="f-chip">
           <span class="f-swatch" style="background: linear-gradient(135deg, #22c55e, #38bdf8);"></span>
-          Mở khóa VIP
+          Giao diện tối
         </div>
         <div class="f-chip">
           <span class="f-swatch" style="background: linear-gradient(135deg, #f97316, #ef4444);"></span>
-          Xuất 4K 60fps
+          Bỏ quảng cáo
         </div>
         <div class="f-chip">
           <span class="f-swatch" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);"></span>
-          Chạy nền tắt màn
+          Chạy nền mượt
         </div>
         <div class="f-chip">
           <span class="f-swatch" style="background: linear-gradient(135deg, #94a3b8, #f8fafc);"></span>
-          Nhẹ &amp; Mượt
+          Tối ưu RAM
         </div>
       </div>
     </section>
 
-    <!-- SC.04 / TOP 4 APPS -->
-    <section id="top-apps">
-      <div class="sc-label">SC.04 / NỔI BẬT</div>
-      <h2>Bốn ứng dụng được tải nhiều nhất.</h2>
+    <!-- SC.04 / INTERFACES -->
+    <section id="interfaces">
+      <div class="sc-label">SC.04 / PHONG CÁCH</div>
+      <h2>Bốn hướng tùy biến chính.</h2>
 
       <div class="showcase-list">
-        <!-- App 01 -->
         <article>
           <div class="app-item-preview">
             <div class="mock-top">
-              <span>AUDIO · v8.9.84</span>
-              <span class="mock-badge">PREMIUM UNLOCKED</span>
+              <span>STYLE · 01</span>
+              <span class="mock-badge">MINIMAL UI</span>
             </div>
-            <div class="mock-center">Spotify Mod APK</div>
-            <div class="mock-bottom">
-              <span>42 MB · ARM64</span>
-              <a href="#link-spotify" class="dl-mini">Tải APK</a>
-            </div>
+            <div class="mock-center">Giao diện tối giản</div>
+            <div class="mock-bottom">Loại bỏ banner, nút thừa và tối ưu bố cục</div>
           </div>
           <div class="item-index">01 / 04</div>
-          <h3 class="item-title">Spotify Premium</h3>
-          <p class="item-desc">Nghe nhạc chất lượng cao, chặn 100% quảng cáo và chuyển bài không giới hạn.</p>
+          <h3 class="item-title">Minimal UI</h3>
+          <p class="item-desc">Làm gọn màn hình chính, tập trung hoàn toàn vào nội dung người dùng cần.</p>
         </article>
 
-        <!-- App 02 -->
         <article>
           <div class="app-item-preview">
             <div class="mock-top">
-              <span>VIDEO · v13.1.0</span>
-              <span class="mock-badge">PRO FEATURES</span>
+              <span>STYLE · 02</span>
+              <span class="mock-badge">VIETNAMESE</span>
             </div>
-            <div class="mock-center">CapCut Pro Mod</div>
-            <div class="mock-bottom">
-              <span>168 MB · ARM64</span>
-              <a href="#link-capcut" class="dl-mini">Tải APK</a>
-            </div>
+            <div class="mock-center">Việt hóa toàn diện</div>
+            <div class="mock-bottom">Dịch sát nghĩa, đồng bộ từ menu đến thông báo</div>
           </div>
           <div class="item-index">02 / 04</div>
-          <h3 class="item-title">CapCut Pro</h3>
-          <p class="item-desc">Mở khóa toàn bộ hiệu ứng, mẫu Pro, phông chữ và xuất video 4K không logo.</p>
+          <h3 class="item-title">Localization</h3>
+          <p class="item-desc">Chuyển ngữ mượt mà cho các ứng dụng chỉ hỗ trợ tiếng Anh hoặc tiếng Trung.</p>
         </article>
 
-        <!-- App 03 -->
         <article>
           <div class="app-item-preview">
             <div class="mock-top">
-              <span>STREAM · v19.43</span>
-              <span class="mock-badge">NO ADS + BG PLAY</span>
+              <span>STYLE · 03</span>
+              <span class="mock-badge">THEME PACK</span>
             </div>
-            <div class="mock-center">YouTube ReVanced</div>
-            <div class="mock-bottom">
-              <span>95 MB · MicroG</span>
-              <a href="#link-youtube" class="dl-mini">Tải APK</a>
-            </div>
+            <div class="mock-center">Bảng màu &amp; Icon</div>
+            <div class="mock-bottom">Đồng bộ màu nhấn, bo góc và biểu tượng hiện đại</div>
           </div>
           <div class="item-index">03 / 04</div>
-          <h3 class="item-title">YouTube ReVanced</h3>
-          <p class="item-desc">Chặn sạch quảng cáo, phát nhạc khi tắt màn hình và tự động bỏ qua đoạn tài trợ.</p>
+          <h3 class="item-title">Custom Theme</h3>
+          <p class="item-desc">Thay đổi tông màu nền, độ tương phản và hiệu ứng chuyển cảnh theo sở thích.</p>
         </article>
 
-        <!-- App 04 -->
         <article>
           <div class="app-item-preview">
             <div class="mock-top">
-              <span>PHOTO · v9.5.2</span>
-              <span class="mock-badge">ALL PRESETS</span>
+              <span>STYLE · 04</span>
+              <span class="mock-badge">PERFORMANCE</span>
             </div>
-            <div class="mock-center">Lightroom Premium</div>
-            <div class="mock-bottom">
-              <span>112 MB · ARM64</span>
-              <a href="#link-lightroom" class="dl-mini">Tải APK</a>
-            </div>
+            <div class="mock-center">Tinh gọn hệ thống</div>
+            <div class="mock-bottom">Giảm tiến trình nền và tối ưu thời lượng pin</div>
           </div>
           <div class="item-index">04 / 04</div>
-          <h3 class="item-title">Lightroom Pro</h3>
-          <p class="item-desc">Mở khóa chỉnh sửa ảnh RAW, công cụ xóa vật thể AI và hàng trăm bộ lọc màu phim.</p>
+          <h3 class="item-title">Lite Mode</h3>
+          <p class="item-desc">Giữ lại tính năng cốt lõi, giúp ứng dụng khởi động nhanh hơn trên máy cấu hình thấp.</p>
         </article>
       </div>
     </section>
 
     <!-- SC.05 / CUSTOMIZATION -->
     <section id="custom">
-      <div class="sc-label">SC.05 / TÙY BIẾN</div>
-      <h2>Trải nghiệm cài đặt theo cách của bạn.</h2>
+      <div class="sc-label">SC.05 / CÁ NHÂN HÓA</div>
+      <h2>Không bản thiết lập nào giống nhau.</h2>
 
       <div class="stack-cards">
         <div class="glass-card">
-          <h3>Cài đặt không cần Root</h3>
-          <p>Chỉ cần tải file APK về máy và bấm cài đặt trực tiếp, không ảnh hưởng hệ thống.</p>
+          <h3>Hiệu ứng kính mờ</h3>
+          <p>Áp dụng lớp nền mờ hiện đại cho thanh điều hướng và hộp thoại nổi.</p>
         </div>
 
         <div class="glass-card">
-          <div class="big-accent-num">15s</div>
-          <p>thời gian trung bình để tải và cài đặt xong một ứng dụng</p>
+          <div class="big-accent-num">15</div>
+          <p>hiệu ứng đóng mở cửa sổ và chuyển trang mượt mà</p>
         </div>
 
         <div class="glass-card">
           <div class="big-accent-num">7</div>
-          <h3>màu chủ đề</h3>
-          <p>Chọn một màu bất kỳ, toàn bộ trang web sẽ đổi theo ngay lập tức.</p>
+          <h3>màu chủ đạo</h3>
+          <p>Chọn một màu bên dưới và toàn bộ trang giới thiệu này sẽ đổi theo.</p>
           <div class="color-dots" id="colorDots">
             <button class="dot" style="background:#a855f7" onclick="setAccent('#c084fc','192,132,252',this)" aria-label="Tím"></button>
             <button class="dot" style="background:#ec4899" onclick="setAccent('#f472b6','244,114,182',this)" aria-label="Hồng đậm"></button>
@@ -824,92 +770,83 @@
         </div>
 
         <div class="glass-card">
-          <h3>Cập nhật liên tục</h3>
-          <p>Phiên bản mới được kiểm tra và cập nhật mỗi tuần để hạn chế tối đa lỗi văng app.</p>
+          <h3>Tương thích rộng</h3>
+          <p>Thiết kế chuẩn hóa để hiển thị sắc nét trên nhiều tỷ lệ màn hình điện thoại khác nhau.</p>
         </div>
       </div>
     </section>
 
     <!-- SC.06 / CATEGORIES -->
     <section id="categories">
-      <div class="sc-label">SC.06 / DANH MỤC</div>
-      <h2>Tất cả ứng dụng, chia theo nhóm.</h2>
+      <div class="sc-label">SC.06 / LĨNH VỰC</div>
+      <h2>Các nhóm ứng dụng đang thực hiện.</h2>
 
       <div class="cat-list">
-        <!-- Page 01 -->
         <article class="cat-card">
           <div class="cat-banner">
-            <span class="cat-tag">GIẢI TRÍ</span>
+            <span class="cat-tag">ÂM THANH &amp; VIDEO</span>
           </div>
           <div class="cat-body">
             <div class="cat-page">PAGE 01 / 04</div>
-            <h3>Nhạc &amp; Phim</h3>
-            <p>Nghe nhạc không quảng cáo và xem phim chất lượng cao hoàn toàn miễn phí.</p>
+            <h3>Giải trí</h3>
+            <p>Tối ưu trình phát nhạc, trình xem video và giao diện điều khiển trực quan.</p>
             <div class="tag-cloud">
-              <a href="#" class="app-tag">Spotify</a>
-              <a href="#" class="app-tag">YouTube ReVanced</a>
-              <a href="#" class="app-tag">SoundCloud</a>
-              <a href="#" class="app-tag">Crunchyroll</a>
-              <a href="#" class="app-tag">Zing MP3</a>
-              <a href="#" class="app-tag">Loklok</a>
+              <span class="app-tag">Trình phát nhạc</span>
+              <span class="app-tag">Visualizer</span>
+              <span class="app-tag">Equalizer</span>
+              <span class="app-tag">Chạy nền</span>
+              <span class="app-tag">Dark UI</span>
             </div>
           </div>
         </article>
 
-        <!-- Page 02 -->
         <article class="cat-card">
           <div class="cat-banner alt-2">
             <span class="cat-tag">CHỈNH SỬA</span>
           </div>
           <div class="cat-body">
             <div class="cat-page">PAGE 02 / 04</div>
-            <h3>Ảnh &amp; Video</h3>
-            <p>Bộ công cụ sáng tạo nội dung mở khóa đầy đủ bộ lọc, hiệu ứng và xuất 4K.</p>
+            <h3>Ảnh &amp; Đồ họa</h3>
+            <p>Sắp xếp lại thanh công cụ, Việt hóa thông số màu sắc và bộ lọc ảnh.</p>
             <div class="tag-cloud">
-              <a href="#" class="app-tag">CapCut Pro</a>
-              <a href="#" class="app-tag">Lightroom</a>
-              <a href="#" class="app-tag">Alight Motion</a>
-              <a href="#" class="app-tag">PicsArt Gold</a>
-              <a href="#" class="app-tag">Wink VIP</a>
-              <a href="#" class="app-tag">VSCO</a>
+              <span class="app-tag">Chỉnh ảnh</span>
+              <span class="app-tag">Dựng video</span>
+              <span class="app-tag">Bộ lọc màu</span>
+              <span class="app-tag">Xuất chất lượng cao</span>
             </div>
           </div>
         </article>
 
-        <!-- Page 03 -->
         <article class="cat-card">
           <div class="cat-banner alt-3">
-            <span class="cat-tag">TIỆN ÍCH</span>
+            <span class="cat-tag">CÔNG CỤ</span>
           </div>
           <div class="cat-body">
             <div class="cat-page">PAGE 03 / 04</div>
-            <h3>Học tập &amp; Công việc</h3>
-            <p>Nâng cao hiệu suất học ngoại ngữ, thiết kế nhanh và xử lý tài liệu trên điện thoại.</p>
+            <h3>Tiện ích hệ thống</h3>
+            <p>Tinh chỉnh trình duyệt, công cụ quản lý tệp và các tiện ích hỗ trợ thao tác nhanh.</p>
             <div class="tag-cloud">
-              <a href="#" class="app-tag">Duolingo Max</a>
-              <a href="#" class="app-tag">Elsa Speak</a>
-              <a href="#" class="app-tag">Canva Pro</a>
-              <a href="#" class="app-tag">CamScanner</a>
-              <a href="#" class="app-tag">1.1.1.1 Warp+</a>
-              <a href="#" class="app-tag">WPS Office</a>
+              <span class="app-tag">Trình duyệt</span>
+              <span class="app-tag">Quản lý file</span>
+              <span class="app-tag">Tự động hóa</span>
+              <span class="app-tag">Tiện ích mở rộng</span>
             </div>
           </div>
         </article>
 
-        <!-- Page 04 -->
         <article class="cat-card">
           <div class="cat-banner">
-            <span class="cat-tag">MẠNG XÃ HỘI</span>
+            <span class="cat-tag">GIAO DIỆN</span>
           </div>
           <div class="cat-body">
             <div class="cat-page">PAGE 04 / 04</div>
-            <h3>Mạng xã hội</h3>
-            <p>Tải video không logo, xem tin nhắn đã thu hồi và ẩn trạng thái đang xem.</p>
+            <h3>Ngôn ngữ &amp; Theme</h3>
+            <p>Dự án chuyên sâu về dịch thuật tài nguyên và tùy biến giao diện người dùng.</p>
             <div class="tag-cloud">
-              <a href="#" class="app-tag">TikTok Mod</a>
-              <a href="#" class="app-tag">InstaPro</a>
-              <a href="#" class="app-tag">Telegram Plus</a>
-              <a href="#" class="app-tag">X (No Ads)</a>
+              <span class="app-tag">Tiếng Việt</span>
+              <span class="app-tag">Font chữ</span>
+              <span class="app-tag">Icon Pack</span>
+              <span class="app-tag">Bố cục mới</span>
             </div>
           </div>
         </article>
@@ -919,15 +856,14 @@
 
   <footer>
     <div class="footer-links">
-      <a href="#">Telegram</a>
-      <a href="#">Discord</a>
+      <a href="#">YouTube</a>
+      <a href="#">Facebook</a>
       <a href="#">GitHub</a>
     </div>
-    <p>&copy; 2026 modlab. Hosted on GitHub Pages.</p>
+    <p>&copy; 2026 modlab. Showcase only.</p>
   </footer>
 
   <script>
-    // 1. Đổi 7 màu chủ đề toàn trang (giống SC.05)
     function setAccent(hex, rgb, btn) {
       document.documentElement.style.setProperty('--accent', hex);
       document.documentElement.style.setProperty('--accent-rgb', rgb);
@@ -935,7 +871,6 @@
       btn.classList.add('active');
     }
 
-    // 2. Chuyển ngôn ngữ VI / EN cho nút trên header
     function setLang(lang, btn) {
       document.querySelectorAll('.lang-pill button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -944,7 +879,6 @@
       });
     }
 
-    // 3. Hiệu ứng hạt ánh sáng động trong khung SC.02
     const canvas = document.getElementById('particleCanvas');
     const ctx = canvas.getContext('2d');
     let running = true;
