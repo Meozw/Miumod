@@ -21,7 +21,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px 20px 135px; /* Chừa khoảng trống cho khung QR cố định bên dưới */
+      padding: 24px 20px 135px;
       text-align: center;
       position: relative;
       overflow-x: hidden;
@@ -79,7 +79,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .card {
@@ -102,22 +102,39 @@
       color: #9e8c90;
     }
 
-    .links {
-      display: flex;
-      justify-content: center;
+    /* Nút Facebook & YouTube */
+    .social-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .links a {
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       text-decoration: none;
       color: #f8eff1;
-      font-size: 0.8rem;
-      padding: 7px 15px;
-      border-radius: 999px;
-      border: 1px solid rgba(var(--rgb), 0.35);
-      background: rgba(var(--rgb), 0.1);
-      transition: border-color 1.2s ease, background 1.2s ease;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(var(--rgb), 0.4);
+      background: rgba(var(--rgb), 0.12);
+      transition: border-color 1.2s ease, background 1.2s ease, transform 0.15s ease;
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      transition: fill 1.2s ease;
+      flex-shrink: 0;
     }
 
     /* Khung QR cố định ở cuối màn hình */
@@ -141,6 +158,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
       z-index: 100;
       transition: border-color 1.2s ease;
+      cursor: pointer;
     }
 
     .qr-thumb {
@@ -151,7 +169,6 @@
       background: #2b2d34;
       border: 1px solid rgba(255, 255, 255, 0.15);
       flex-shrink: 0;
-      cursor: pointer;
     }
 
     .qr-info h4 {
@@ -176,7 +193,7 @@
       transition: color 1.2s ease;
     }
 
-    /* Hộp thoại phóng to mã QR khi bấm vào */
+    /* Hộp thoại phóng to mã QR */
     .qr-modal {
       position: fixed;
       inset: 0;
@@ -233,10 +250,18 @@
       </div>
     </div>
 
-    <div class="links">
-      <a href="#">YouTube</a>
-      <a href="#">Facebook</a>
-      <a href="#">GitHub</a>
+    <div class="social-links">
+      <!-- DÁN LINK FACEBOOK CỦA BẠN VÀO ĐÂY -->
+      <a href="https://www.facebook.com/profile.php?id=100029322230251" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+        Facebook
+      </a>
+
+      <!-- DÁN LINK YOUTUBE CỦA BẠN VÀO ĐÂY -->
+      <a href="https://youtube.com/@miumods?si=eYgyB7jO1lewlA0R" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        YouTube
+      </a>
     </div>
   </main>
 
